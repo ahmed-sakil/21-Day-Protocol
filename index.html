@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21-Day Protocol</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="login-view" class="container login-container">
+
+        <div class="card login-card">
+            <div class="brand-header">
+                <h1>🚀 Protocol 21</h1>
+                <p class="subtitle">Build habits that stick.</p>
+            </div>
+
+            <input type="text" id="username-input" placeholder="Choose a Username">
+
+            <div class="security-box">
+                <span class="lock-icon">🔒</span>
+                <p><strong>Private & Local:</strong> Data is stored only on this device. No passwords required.</p>
+            </div>
+
+            <button onclick="handleLogin()">Start Dashboard</button>
+        </div>
+
+        <div class="guide-card">
+            <h2>How to Use This System</h2>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-text">
+                        <h3>Login</h3>
+                        <p>Enter any username. It acts as your "save file" key.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-text">
+                        <h3>Set Your Protocol</h3>
+                        <p>Choose a <strong>Start Date</strong> (today or future) and define your habits.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-text">
+                        <h3>The 21-Day Cycle</h3>
+                        <p>The system auto-generates a tracking table ending 21 days later.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-text">
+                        <h3>Track & Adapt</h3>
+                        <p>Check off daily progress. You can add new challenges mid-cycle if you feel strong!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-view" class="container hidden">
+    
+    <header class="dashboard-nav">
+        <div class="nav-left">
+            <span class="user-avatar-icon">👤</span>
+            <span id="user-display" class="user-name-text"></span>
+        </div>
+        <button onclick="handleLogout()" class="logout-btn">Logout ➔</button>
+    </header>
+
+    <div id="setup-section">
+        <div class="card">
+            <h2>Create New Cycle</h2>
+            <div class="form-group">
+                <label>Start Date:</label>
+                <input type="date" id="start-date">
+                <p id="end-date-display" class="fade-text">Select a date to see the finish line.</p>
+            </div>
+            <div class="form-group">
+                <label>Define Habits:</label>
+                <div class="input-row">
+                    <input type="text" id="habit-input" placeholder="Type habit and press Enter...">
+                    <button onclick="addHabitToList()" class="icon-btn">+</button>
+                </div>
+                <ul id="habit-preview-list"></ul>
+            </div>
+            <button id="start-btn" onclick="startChallenge()" disabled>Start Cycle</button>
+        </div>
+    </div>
+
+    <div id="active-challenge-section" class="hidden">
+        <div class="progress-area">
+            <div class="progress-header">
+                <label>Progress Tracker</label>
+                <span id="progress-text">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="progress-fill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="tracker-table">
+                </table>
+        </div>
+
+        <div class="danger-zone-centered">
+            <button onclick="deleteChallenge()" class="danger-btn">Give Up / Delete Cycle</button>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

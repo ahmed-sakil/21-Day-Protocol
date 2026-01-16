@@ -1,0 +1,385 @@
+:root {
+    --bg-body: #0f172a;       /* Dark Blue/Slate */
+    --bg-card: #1e293b;       /* Lighter Slate */
+    --primary: #3b82f6;       /* Blue */
+    --primary-hover: #2563eb;
+    --text-white: #f8fafc;    /* Bright White */
+    --text-gray: #94a3b8;
+    --border: #334155;
+    --danger: #ef4444;
+    --success: #10b981;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-white);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* === CONTAINER (Increased Width) === */
+.container {
+    width: 100%;
+    max-width: 1400px; /* Increased from 900px */
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === CARDS === */
+.card {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.login-card {
+    max-width: 400px;
+    margin: 10vh auto;
+    text-align: center;
+}
+
+/* === HEADER === */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 { margin: 0 0 15px 0; color: var(--text-white); }
+
+/* === FORMS & INPUTS === */
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; color: var(--text-gray); font-size: 0.9rem; }
+
+input {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    color: var(--text-white);
+    padding: 12px;
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Date Display Text */
+.fade-text {
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* === BUTTONS === */
+button {
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: 0.2s;
+}
+
+button:hover { background: var(--primary-hover); }
+button:disabled { background: var(--border); cursor: not-allowed; }
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    width: auto;
+}
+
+.danger-btn {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    width: auto;
+}
+.danger-btn:hover { background: var(--danger); color: white; }
+
+.icon-btn { width: 50px; font-size: 1.2rem; }
+.input-row { display: flex; gap: 10px; }
+
+/* === HABIT LIST === */
+#habit-preview-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+#habit-preview-list li {
+    background: rgba(59, 130, 246, 0.2);
+    color: var(--primary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* === TABLE STYLES === */
+.table-container {
+    overflow-x: auto;
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-top: 20px;
+    padding-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate; /* Required for sticky to work well */
+    border-spacing: 0;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    min-width: 60px;
+}
+
+/* Sticky First Column (Habit Names) */
+th:first-child, td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--bg-card); /* Match card bg */
+    z-index: 10;
+    text-align: left;
+    min-width: 200px;
+    border-right: 2px solid var(--primary);
+    font-weight: 600;
+}
+
+/* Header Row */
+th {
+    background: #0f172a;
+    color: var(--text-gray);
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+/* Highlight Checkboxes */
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--success);
+}
+
+/* NEW: The Input Row inside the table */
+.add-row td {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.add-habit-cell {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.add-habit-cell input {
+    background: transparent;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    padding: 8px;
+}
+
+.add-habit-cell button {
+    width: auto;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+}
+
+/* === PROGRESS === */
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+.progress-bar-bg {
+    background: #0f172a;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+#progress-fill {
+    background: var(--success);
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+/* === LOGIN PAGE LAYOUT === */
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Split 50/50 */
+    gap: 40px;
+    align-items: center;
+    max-width: 1000px; /* Limit width for readability */
+    margin-top: 5vh;
+}
+
+/* BRANDING */
+.brand-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.brand-header h1 { font-size: 2.5rem; margin-bottom: 5px; }
+.subtitle { color: var(--primary); font-weight: 600; margin: 0; letter-spacing: 1px; }
+
+/* SECURITY BOX */
+.security-box {
+    background: rgba(16, 185, 129, 0.1); /* Low opacity green */
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 20px 0;
+}
+.security-box p { margin: 0; font-size: 0.85rem; color: #d1fae5; text-align: left; }
+.lock-icon { font-size: 1.5rem; }
+
+/* RIGHT SIDE: GUIDE */
+.guide-card {
+    padding: 20px;
+    color: var(--text-gray);
+}
+.guide-card h2 { color: var(--text-white); border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+
+.steps-list { display: flex; flex-direction: column; gap: 25px; margin-top: 20px; }
+
+.step-item { display: flex; gap: 15px; align-items: flex-start; }
+
+.step-number {
+    background: var(--bg-card);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0; /* Prevents squishing */
+}
+
+.step-text h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+    color: var(--text-white);
+}
+.step-text p { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+
+/* === MOBILE RESPONSIVENESS === */
+@media (max-width: 768px) {
+    .login-container {
+        grid-template-columns: 1fr; /* Stack vertically on phones */
+        gap: 20px;
+    }
+    .guide-card { order: 2; } /* Put guide below login form */
+    .login-card { order: 1; }
+}
+
+/* === NEW NAVBAR STYLING === */
+.dashboard-nav {
+    display: flex;
+    justify-content: space-between; /* Pushes items to edges */
+    align-items: center;
+    background: var(--bg-card);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar-icon {
+    background: rgba(59, 130, 246, 0.2);
+    padding: 8px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+.user-name-text {
+    font-weight: 600;
+    color: var(--text-white);
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.logout-btn {
+    width: auto; /* Override full width */
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-gray);
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-white);
+    border-color: var(--text-white);
+}
+
+/* === CENTERED DELETE BUTTON === */
+.danger-zone-centered {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    margin-top: 40px;        /* Big margin top */
+    margin-bottom: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border); /* Optional: visual separator */
+}
+
+.danger-btn {
+    padding: 12px 30px; /* Wider button */
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: bold;
+    width: auto;
+}
+/* Highlight Today's Column */
+.is-today {
+    background: rgba(16, 185, 129, 0.2) !important; /* Green tint on Header */
+    color: var(--success) !important;
+    border-bottom: 2px solid var(--success);
+}
+
+.is-today-cell {
+    background: rgba(16, 185, 129, 0.05); /* Very faint green tint on cells */
+    border-left: 1px solid rgba(16, 185, 129, 0.2);
+    border-right: 1px solid rgba(16, 185, 129, 0.2);
+}
